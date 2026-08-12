@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <title>SkoolSwap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Carousel container */
+    .carousel-container {
+        height: 500px;
+        position: relative;
+        overflow: hidden;
+        background-color: #f8fafc;
+    }
+    @media (max-width: 768px) { .carousel-container { height: 400px; } }
+    @media (max-width: 640px) { .carousel-container { height: 300px; } }
+
+    /* Default image styling (for mobile) */
+    .carousel-image, .carousel-sport {
+        width: 100%;
+        height: auto;
+		max-height: 100%;
+        object-fit: contain; /* Show full image on mobile */
+        object-position: center;
+        background-color: #f8fafc;
+    }
+
+    /* Desktop-specific styles */
+    @media (min-width: 769px) {
+        .carousel-image, .carousel-sport {
+            width: 60%;
+            object-fit: contain;
+        }
+       .carousel-item:nth-child(1) .carousel-image {
+	        width: 70%; 
+			height: 100%;
+            object-position: 70% 70%;
+        }
+        .carousel-item:nth-child(2) .carousel-sport {
+            object-position: 70% 40%;
+        }
+        .carousel-item:nth-child(3) .carousel-image {
+            object-position: 50% 25%;
+        }
+        
+        
+        /* Larger controls for desktop */
+        .carousel-control span {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .carousel-control svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    /* Navbar scroll margin */
+    .nav-link { scroll-margin-top: 80px; }
+
+    /* Carousel controls */
+    .carousel-control {
+        background-color: rgba(248, 250, 252, 0.7);
+        transition: background-color 0.3s ease;
+    }
+    .carousel-control:hover { background-color: rgba(248, 250, 252, 0.9); }
+
+    /* Features icons */
+    .feature-icon {
+        width: 60px; height: 60px;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 12px; margin: 0 auto 16px auto;
+    }
+    .feature-icon img {
+        max-width: 80%; max-height: 80%; object-fit: contain;
+    }
+
+    /* Carousel indicators */
+    .carousel-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        position: absolute;
+        bottom: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .carousel-indicators button {
+        width: 12px;
+        height: 12px;
+        border-radius: 9999px;
+        background-color: rgba(255,255,255,0.5);
+        transition: background-color 0.3s;
+    }
+    .carousel-indicators button.active { background-color: white; }
+    @media (max-width: 640px) {
+        .carousel-indicators button {
+            width: 18px; height: 18px; margin: 0 6px;
+        }
+    }
+    
+    /* Mobile menu */
+    .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 70%;
+        max-width: 300px;
+        background: white;
+        box-shadow: 4px 4px 6px -1px rgba(0, 0, 0, 0.1);
+        z-index: 40;
+        border-bottom-right-radius: 0.5rem;
+    }
+    .mobile-menu.open {
+        display: block;
+    }
+    .mobile-menu ul {
+        padding: 1rem;
+    }
+    .mobile-menu li {
+        margin-bottom: 0.5rem;
+    }
+    .mobile-menu a {
+        display: block;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        transition: background-color 0.3s;
+    }
+    .mobile-menu a:hover {
+        background-color: #f3f4f6;
+    }
+    
+    /* Logo and menu button positioning */
+    .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+    .logo-container {
+        display: flex;
+        align-items: center;
+    }
+    
+    /* Fix for mobile grey area */
+    @media (max-width: 768px) {
+        #home {
+            padding-top: 5rem !important; /* Reduced padding for mobile */
+        }
+    }
+    
+    /* Email styling */
+    .email-link {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #000000; /* Black color */
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    .email-link:hover {
+        color: #2563eb; /* Blue color on hover */
+        text-decoration: underline; /* Underline on hover */
+    }
+</style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <header class="fixed w-full bg-white shadow z-50">
+        <nav class="px-6 py-3">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <!-- Mobile Menu Button - Now on the left -->
+                    <button id="mobile-menu-button" class="md:hidden text-gray-700 mr-4">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <img src="assets/logo3.png" alt="SkoolSwap Logo" class="h-10">
+                </div>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex gap-6 font-medium">
+                    <li><a href="#home" class="hover:text-blue-600 nav-link">Home</a></li>
+                    <li><a href="#about" class="hover:text-blue-600 nav-link">About</a></li>
+                    <li><a href="#features" class="hover:text-blue-600 nav-link">Features</a></li>
+                    <li><a href="#mission" class="hover:text-blue-600 nav-link">Mission</a></li>
+                    <li><a href="#contact" class="hover:text-blue-600 nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu - Now appears from the left -->
+        <div id="mobile-menu" class="mobile-menu">
+            <ul class="font-medium">
+                <li><a href="#home" class="hover:text-blue-600 nav-link">Home</a></li>
+                <li><a href="#about" class="hover:text-blue-600 nav-link">About</a></li>
+                <li><a href="#features" class="hover:text-blue-600 nav-link">Features</a></li>
+                <li><a href="#mission" class="hover:text-blue-600 nav-link">Mission</a></li>
+                <li><a href="#contact" class="hover:text-blue-600 nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Carousel - FIXED PADDING -->
+    <section id="home" class="pt-17 md:pt-17 relative"> <!-- Changed from pt-19 to pt-16 -->
+        <div id="hero-carousel" class="relative w-full overflow-hidden carousel-container">
+            <div class="carousel-inner flex transition-transform duration-500 ease-in-out">
+                <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center">
+                    <img src="assets/hero1.png" class="carousel-image" alt="School Uniforms">
+                </div>
+                <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center">
+                    <img src="assets/sport.png" class="carousel-sport" alt="Sports Equipment">
+                </div>
+                <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center">
+                    <img src="assets/hero4.png" class="carousel-image" alt="Sports & Supporter Items">
+                </div>
+				 <div class="carousel-item flex-shrink-0 w-full flex justify-center items-center">
+                    <img src="assets/comingSoon.jpg" class="carousel-image" alt="Coming Soon">
+                </div>
+            </div>
+
+            <!-- Prev / Next Buttons -->
+            <button type="button" class="carousel-control absolute top-0 left-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer" data-carousel-prev>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/80 hover:bg-white">
+                    <svg class="w-4 h-4 text-gray-800" fill="none" viewBox="0 0 6 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
+                    </svg>
+                </span>
+            </button>
+            <button type="button" class="carousel-control absolute top-0 right-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer" data-carousel-next>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/80 hover:bg-white">
+                    <svg class="w-4 h-4 text-gray-800" fill="none" viewBox="0 0 6 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+                    </svg>
+                </span>
+            </button>
+
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button class="active" data-slide="0"></button>
+                <button data-slide="1"></button>
+                <button data-slide="2"></button>
+				<button data-slide="3"></button>
+            </div>
+        </div>
+
+        <!-- Overlay text -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white bg-black bg-opacity-40 px-4">
+            <h1 class="text-3xl md:text-6xl font-bold mb-4">Welcome to SkoolSwap</h1>
+            <p class="text-lg md:text-2xl mb-6">Marketplace for new & preloved school items</p>
+            <a href="#features" class="bg-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 md:px-20 bg-gray-100 text-center nav-link">
+        <h2 class="text-3xl font-bold mb-10">Why SkoolSwap?</h2>
+        <p class="max-w-2xl mx-auto text-lg">
+            SkoolSwap connects schools, parents, and learners. Sell and buy safely within your community 
+            with verified school shops, secure escrow payments, and a growing marketplace for uniforms, stationery, sports kits, and more.
+        </p>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6 md:px-20 bg-white nav-link">
+        <h2 class="text-3xl font-bold text-center mb-10">Our Features</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="p-6 bg-gray-50 shadow-lg rounded-xl hover:shadow-xl transition text-center">
+                <div class="feature-icon bg-blue-100">
+                    <img src="assets/verified.png" alt="Verified Shops Icon">
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Verified School Shops</h3>
+                <p class="text-gray-600">Official school shops marked as verified. Parents & learners can trust the source and school receives revenue from every transaction.</p>
+            </div>
+            <div class="p-6 bg-gray-50 shadow-lg rounded-xl hover:shadow-xl transition text-center">
+                <div class="feature-icon bg-green-100">
+                    <img src="assets/shopping.png" alt="Free Selling Icon">
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Free Selling</h3>
+                <p class="text-gray-600">Schools, parents, and learners can sell their preloved items completely free. Buyers pay a 5% service fee.</p>
+            </div>
+            <div class="p-6 bg-gray-50 shadow-lg rounded-xl hover:shadow-xl transition text-center">
+                <div class="feature-icon bg-purple-100">
+                    <img src="assets/private-account.png" alt="Escrow Payments Icon">
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Escrow Payments</h3>
+                <p class="text-gray-600">Buyers pay into a secure escrow system. Funds are released to the seller once the item is confirmed delivered.</p>
+            </div>
+            <div class="p-6 bg-gray-50 shadow-lg rounded-xl hover:shadow-xl transition text-center">
+                <div class="feature-icon bg-yellow-100">
+                    <img src="assets/fast-shipping.png" alt="Delivery Icon">
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Delivery Coming Soon</h3>
+                <p class="text-gray-60">Soon you'll be able to choose PAXI, PostNet, or local courier services.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-20 px-6 md:px-20 text-center bg-gray-100 nav-link">        
+        <img src="assets/schoolboardmission.png" alt="Our Mission" class="rounded-xl shadow-lg mx-auto w-full max-w-3xl h-auto object-contain">
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 md:px-20 text-center bg-gray-100 nav-link">
+        <h2 class="text-3xl font-bold mb-6">Get in Touch</h2>
+        <p class="mb-6">Interested in joining SkoolSwap or setting up your school shop?</p>
+        <a href="mailto:admin@skoolswap.co.za" class="email-link">admin@skoolswap.co.za</a>
+    </section>
+
+<!-- Footer -->
+<!-- Footer -->
+<footer class="bg-black text-gray-300 py-12">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+
+        <!-- Brand -->
+        <div>
+            <img src="assets/logo3.png" alt="SkoolSwap" class="h-12 mb-4">
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Marketplace for new & preloved school items. Built for parents, learners, and schools in South Africa.
+            </p>
+
+            <p class="text-xs text-gray-600 mt-4">
+                Operated by Zaphu Solutions (Pty) Ltd
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+            <h3 class="font-bold mb-4 text-white">Quick Links</h3>
+            <ul class="space-y-2 text-sm">
+                <li><a href="#home" class="hover:text-white">Home</a></li>
+                <li><a href="#about" class="hover:text-white">About</a></li>
+                <li><a href="#features" class="hover:text-white">Features</a></li>
+                <li><a href="#mission" class="hover:text-white">Mission</a></li>
+                <li><a href="#contact" class="hover:text-white">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact + Legal (SIDE BY SIDE FIX) -->
+        <div class="grid grid-cols-2 gap-8">
+
+            <!-- Contact -->
+            <div>
+                <h3 class="font-bold mb-4 text-white">Contact</h3>
+
+                <ul class="space-y-2 text-sm text-gray-300">
+
+                    <li>
+                        Email: admin@skoolswap.co.za
+                    </li>
+
+                    <li>
+                        Phone: +27 75 051 0169
+                    </li>
+
+                    <li>
+                        WhatsApp: +27 75 051 0169
+                    </li>
+
+                    <li class="mt-2 text-gray-500">
+                        Cape Town, South Africa
+                    </li>
+
+                </ul>
+            </div>
+
+            <!-- Legal -->
+            <div>
+                <h3 class="font-bold mb-4 text-white">Legal</h3>
+
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/privacy" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="/terms" class="hover:text-white">Terms & Conditions</a></li>
+                    <li><a href="/deletion" class="hover:text-white">Data Deletion</a></li>
+                    <li><a href="/guidelines" class="hover:text-white">Community Guidelines</a></li>
+					<li><a href="/Prohibited" class="hover:text-white">Prohibited Items Policy </a></li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-gray-800 mt-10 pt-6 text-center text-xs text-gray-500">
+
+        <p>
+            © 2025 Zaphu Solutions (Pty) Ltd t/a SkoolSwap. All rights reserved.
+        </p>
+
+        <p class="mt-2 text-gray-600">
+            Secure escrow payments • Verified school shops • Trusted South African marketplace
+        </p>
+
+    </div>
+</footer>
+
+    <!-- JS -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const carousel = document.getElementById('hero-carousel');
+        const inner = carousel.querySelector('.carousel-inner');
+        const items = carousel.querySelectorAll('.carousel-item');
+        const indicators = carousel.querySelectorAll('.carousel-indicators button');
+        const totalItems = items.length;
+        let currentIndex = 0;
+
+        function updateSlide() {
+            const offset = -currentIndex * 100;
+            inner.style.transform = `translateX(${offset}%)`;
+            indicators.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+        }
+
+        // Prev / Next buttons
+        carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+            updateSlide();
+        });
+        carousel.querySelector('[data-carousel-next]').addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalItems;
+            updateSlide();
+        });
+
+        // Auto slide
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalItems;
+            updateSlide();
+        }, 5000);
+
+        // Swipe support
+        let startX = 0, endX = 0;
+        carousel.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+        carousel.addEventListener('touchmove', e => endX = e.touches[0].clientX);
+        carousel.addEventListener('touchend', () => {
+            if (startX - endX > 50) currentIndex = (currentIndex + 1) % totalItems;
+            else if (endX - startX > 50) currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+            updateSlide(); startX = endX = 0;
+        });
+
+        // Indicators click
+        indicators.forEach(dot => dot.addEventListener('click', () => {
+            currentIndex = parseInt(dot.dataset.slide);
+            updateSlide();
+        }));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+                
+                // Close mobile menu if open
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+                mobileMenu.classList.remove('open');
+            }
+        });
+
+        updateSlide();
+    });
+    </script>
+
+</body>
+</html>
