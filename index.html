@@ -195,6 +195,7 @@
   .shop-card{border:1px solid var(--line);border-radius:16px;padding:1.8rem 1.2rem;text-align:center;transition:box-shadow .2s ease, transform .2s ease;background:#fff;}
   .shop-card:hover{box-shadow:0 16px 30px -18px rgba(20,20,20,.18);transform:translateY(-3px);}
   .shop-card svg{width:52px;height:60px;margin-bottom:.9rem;}
+  .shop-card .school-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.25);margin:0 auto .9rem;display:block;}
   .shop-card h3{font-size:.92rem;margin-bottom:.15rem;}
   .shop-card .sub{font-size:.78rem;color:var(--ink-soft);margin-bottom:.7rem;}
   .shop-card .view{font-family:'Poppins',sans-serif;font-weight:700;font-size:.78rem;color:var(--green);letter-spacing:.02em;}
@@ -250,7 +251,7 @@
 <header>
   <nav>
    <div class="nav-logo">
-  <img src="assets/logodesign.png" alt="SkoolSwap Logo" style="height: 80px; width: auto;">
+  <a href="#home" aria-label="SkoolSwap home"><img src="assets/logodesign.png" alt="SkoolSwap Logo" style="height: 80px; width: auto;"></a>
 </div>
     <ul class="nav-links">
       <li><a href="#home">Home</a></li>
@@ -296,7 +297,7 @@
 </section>
 
 <!-- ===== FEATURES ===== -->
-<section class="features">
+<section id="features" class="features">
   <div class="wrap">
     <h2>Do More with SkoolSwap</h2>
     <div class="feat-grid">
@@ -337,39 +338,11 @@
 </section>
 
 <!-- ===== DEMO SCHOOL SHOPS ===== -->
-<section class="demo-shops">
+<section class="demo-shops" id="demoShops">
   <div class="wrap">
     <h2>Demo School Shops</h2>
-    <div class="shop-grid">
-
-      <div class="shop-card">
-        <svg viewBox="0 0 60 68"><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="#2451a3"/><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="none" stroke="#c9a227" stroke-width="2"/><circle cx="30" cy="30" r="12" fill="#e7c14d"/><path d="M30 20 l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#2451a3"/></svg>
-        <h3>Sunrise High School</h3>
-        <p class="sub">Demo Shop</p>
-        <a href="#" class="view">View Shop <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <div class="shop-card">
-        <svg viewBox="0 0 60 68"><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="#8a2c1f"/><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="none" stroke="#d8a94a" stroke-width="2"/><path d="M18 40 Q30 24 42 40" fill="none" stroke="#d8a94a" stroke-width="2"/><circle cx="30" cy="28" r="7" fill="#d8a94a"/></svg>
-        <h3>Greenfield College</h3>
-        <p class="sub">Demo Shop</p>
-        <a href="#" class="view">View Shop <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <div class="shop-card">
-        <svg viewBox="0 0 60 68"><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="#12294f"/><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="none" stroke="#7fa8d6" stroke-width="2"/><rect x="20" y="24" width="20" height="14" rx="1" fill="#7fa8d6"/><line x1="30" y1="24" x2="30" y2="38" stroke="#12294f" stroke-width="1.5"/></svg>
-        <h3>Riverside Academy</h3>
-        <p class="sub">Demo Shop</p>
-        <a href="#" class="view">View Shop <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <div class="shop-card">
-        <svg viewBox="0 0 60 68"><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="#1a5330"/><path d="M30 2 L56 12 V32 C56 50 45 61 30 66 C15 61 4 50 4 32 V12 Z" fill="none" stroke="#7fc491" stroke-width="2"/><circle cx="30" cy="26" r="8" fill="#7fc491"/><rect x="27" y="32" width="6" height="10" fill="#7fc491"/></svg>
-        <h3>Oakwood Primary</h3>
-        <p class="sub">Demo Shop</p>
-        <a href="#" class="view">View Shop <i class="fas fa-arrow-right"></i></a>
-      </div>
-
+    <div class="shop-grid" id="demoShopGrid">
+      <!-- Demo schools are loaded from the database -->
     </div>
   </div>
 </section>
@@ -413,9 +386,9 @@
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="skoolswap-redesign.html#home">Home</a></li>
-          <li><a href="skoolswap-redesign.html#about">About</a></li>
-          <li><a href="skoolswap-redesign.html#features">Features</a></li>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#features">Features</a></li>
         </ul>
       </div>
       
@@ -423,8 +396,8 @@
       <div class="foot-col">
         <h4>For Schools</h4>
         <ul>
-          <li><a href="skoolswap-redesign.html#schools">School Shops</a></li>
-          <li><a href="skoolswap-redesign.html#schools">Partner With Us</a></li>
+          <li><a href="index.html#schools">School Shops</a></li>
+          <li><a href="index.html#schools">Partner With Us</a></li>
         </ul>
       </div>
       
@@ -470,6 +443,38 @@
   const mobileNav = document.getElementById('mobile-nav');
   menuBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // ── DEMO SCHOOL SHOPS (from the database) ──
+  const API = 'https://api-staging.skoolswap.co.za';
+  const DEMO_SCHOOL_IDS = [16, 17, 18, 22];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const cleanName = n => (n || 'School').replace(/\s*\(Demo\)\s*$/i, '');
+
+  async function loadDemoShops() {
+    const grid = document.getElementById('demoShopGrid');
+    const results = await Promise.all(DEMO_SCHOOL_IDS.map(id =>
+      fetch(`${API}/api/v1/schools/${id}`).then(r => r.ok ? r.json() : null).catch(() => null)
+    ));
+    const schools = results.filter(Boolean).map(j => j.school || j);
+
+    if (schools.length === 0) { document.getElementById('demoShops').style.display = 'none'; return; }
+
+    grid.innerHTML = schools.map(school => {
+      const url = `shop.html?school_id=${encodeURIComponent(school.id)}`;
+      const logo = school.logo_url
+        ? `<img class="school-logo" src="${esc(school.logo_url.replace(/ /g, '%20'))}" alt="${esc(cleanName(school.name))} logo" loading="lazy">`
+        : '';
+      return `
+      <a href="${url}" class="shop-card" style="display:block;">
+        ${logo}
+        <h3>${esc(cleanName(school.name))}</h3>
+        <p class="sub">Demo Shop</p>
+        <span class="view">View Shop <i class="fas fa-arrow-right"></i></span>
+      </a>`;
+    }).join('');
+  }
+
+  loadDemoShops();
 </script>
 
 </body>

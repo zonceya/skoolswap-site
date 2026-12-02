@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Shop — SkoolSwap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+   --green:#1a8a49;
+  --green-dark:#146b39;
+  --green-tint:#e9f6ee;
+  --ink:#14181f;
+  --ink-soft:#5b6472;
+  --line:#e7e9e4;
+  --paper:#ffffff;
+  --paper-alt:#f8f8f5;
+  --black:#000000;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.headline{
+    font-family:'Poppins',sans-serif;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.85rem 1.7rem; border-radius:999px; font-family:'Poppins',sans-serif;
+    font-weight:700; font-size:.85rem; letter-spacing:.03em; text-transform:uppercase;
+    cursor:pointer; border:2px solid transparent; transition:all .15s ease; white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:#000;color:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.55);}
+  .btn-primary:hover{background:#222;}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem;}
+
+  /* ===== NAV ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav{max-width:1180px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+  .nav-links{display:flex;gap:2.2rem;list-style:none;margin:0;padding:0;font-family:'Poppins',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.05em;}
+  .nav-links a{color:var(--ink);opacity:.85;transition:opacity .15s, color .15s;}
+  .nav-links a:hover{opacity:1;color:var(--green);}
+  .nav-logo{font-size:1.5rem;}
+  #menu-btn{display:none;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--ink);}
+  #mobile-nav{display:none;flex-direction:column;gap:.2rem;padding:.5rem 1.5rem 1.2rem;border-top:1px solid var(--line);}
+  #mobile-nav a{padding:.7rem .3rem;font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;border-bottom:1px solid var(--line);}
+  #mobile-nav.open{display:flex;}
+  @media(max-width:820px){ .nav-links{display:none;} #menu-btn{display:block;} }
+  @media(max-width:480px){ .nav-cta{padding:.65rem 1rem;font-size:.7rem;} }
+
+  /* ===== MAIN SHOP HEADER (Logo + Title) ===== */
+    .shop-header { padding-top: 3rem; padding-bottom: 2rem; }
+  
+  /* Align items to the left, same horizontal line */
+   .title-row { 
+    display: flex; 
+    align-items: center; 
+    justify-content: flex-start; 
+    gap: 2rem; 
+    flex-wrap: wrap; 
+  }
+  
+  /* Perfectly round, elevated logo */
+   .header-logo { 
+    width: 140px; 
+    height: 140px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    background: #fff;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 24px -6px rgba(0,0,0,0.25); 
+  }
+  
+  /* The huge text */
+  .shop-title { 
+    font-size: 2.0rem; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    letter-spacing: -0.02em; 
+    color: var(--ink); 
+    line-height: 1;
+    padding-top: 10px; /* Adjusts vertical alignment with the bigger logo */
+  }
+  @media(min-width: 768px) { .shop-title { font-size: 3.5rem; } }
+
+  /* ===== FILTER BAR / TABS ===== */
+  .filter-bar { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .filter-btn { 
+    padding: 0.8rem 2rem; border: 1px solid var(--ink); background: #fff; color: var(--ink); 
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; 
+    cursor: pointer; transition: 0.2s; letter-spacing: 0.05em;
+  }
+  .filter-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+  .filter-btn:hover:not(.active) { background: var(--paper-alt); }
+
+  /* ===== GRID & CARDS ===== */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  @media(min-width: 640px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
+  
+  .card { 
+    display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); 
+    border-radius: 12px; padding: 0.75rem; transition: transform 0.2s, box-shadow 0.2s; 
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
+  
+  .card-image-wrap { width: 100%; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; background: #f8f8f8; margin-bottom: 0.75rem; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  
+  .card-body { display: flex; flex-direction: column; flex: 1; justify-content: space-between; padding: 0 0.25rem 0.25rem 0.25rem; }
+  .card-title { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-attrs { font-size: 0.75rem; color: var(--ink-soft); margin-bottom: 0.75rem; font-weight: 500; }
+  
+  .card-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; }
+  .card-price { font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+  
+  .status-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--ink-soft); letter-spacing: 0.05em; }
+  .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #ccc; }
+  .status-badge.sold::before { background: #d32f2f; } 
+  .status-badge.active::before { background: var(--green); }
+
+  /* CATEGORY SECTIONS */
+  .cat-section { margin-bottom: 3.5rem; }
+  .cat-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 0.8rem; }
+  .cat-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .cat-count { font-size: 0.85rem; color: var(--ink-soft); font-weight: 600; }
+
+  /* STATES */
+  .skeleton { background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 12px; aspect-ratio: 1/1.2; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .error, .empty { text-align: center; padding: 3rem 1rem; color: var(--ink-soft); }
+  .error button { margin-top: 1rem; padding: 0.6rem 1.5rem; border: none; background: #000; color: #fff; cursor: pointer; font-weight: 600; }
+  .hidden { display: none !important; }
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--line);padding:3.5rem 0 2rem;background:var(--paper-alt); margin-top: 2rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+  .foot-grid .wordmark{font-size:1.4rem;display:block;margin-bottom:.7rem;}
+  .foot-grid p{color:var(--ink-soft);font-size:.88rem;line-height:1.5;margin:0 0 1rem;}
+  .foot-social{display:flex;gap:.6rem;}
+  .foot-social a{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:background .15s;}
+  .foot-social a:hover{background:var(--green);}
+  .foot-col h4{font-family:'Poppins',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem;}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem;}
+  .foot-col a{color:var(--ink-soft);font-size:.9rem;transition:color .15s;}
+  .foot-col a:hover{color:var(--green);}
+  .foot-bottom{border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;font-size:.8rem;color:var(--ink-soft);}
+  .foot-bottom .legal{display:flex;gap:1.2rem;flex-wrap:wrap;}
+  .foot-bottom a:hover{color:var(--green);}
+  @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr !important; } }
+  @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr !important; } }
+
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header>
+  <nav>
+   <div class="nav-logo">
+  <a href="index.html" aria-label="SkoolSwap home"><img src="assets/logodesign.png" alt="SkoolSwap Logo" style="height: 80px; width: auto;"></a>
+</div>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#schools">Schools</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+   <a href="https://play.google.com/apps/internaltest/4701033725309522032" target="_blank" class="btn btn-primary nav-cta">Get the App</a>
+    <button id="menu-btn" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+  </nav>
+  <div id="mobile-nav">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#schools">Schools</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ===== MAIN SHOP HEADER ===== -->
+<div class="wrap">
+  <div class="shop-header">
+    <div class="title-row">
+      <!-- Round, elevated logo on the left (loaded from the API) -->
+      <img id="schoolLogo" class="header-logo" src="" alt="School Logo" style="visibility:hidden;">
+      
+      <!-- Big Title -->
+      <h1 class="shop-title" id="schoolName">&nbsp;</h1>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN SHOP CONTENT ===== -->
+<div class="wrap" style="padding-bottom: 4rem;">
+  
+  <!-- TABS -->
+  <div class="filter-bar">
+    <div class="filter-btn active" id="tabAll">All Items</div>
+    <div class="filter-btn" id="tabCats">Categories</div>
+  </div>
+
+  <!-- LOADING / ERROR / EMPTY STATES -->
+  <div id="shimmer" class="grid">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+  <div id="error" class="error hidden">
+    <p id="errorMsg">Failed to load items</p>
+    <button onclick="loadShop()">Retry</button>
+  </div>
+  <div id="empty" class="empty hidden">No items found in this shop.</div>
+
+  <!-- VIEWS -->
+  <div id="allView" class="grid hidden"></div>
+  <div id="catsView" class="hidden"></div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid" style="grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 2rem;">
+      <div>
+        <img src="assets/logodesign.png" alt="SkoolSwap Logo" style="height: 80px; width: auto; margin-bottom: 0.7rem;">
+        <p style="color: var(--ink-soft); font-size: .88rem; line-height: 1.5; margin: 0 0 1rem;">Marketplace for new &amp; preloved school items.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#features">Features</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>For Schools</h4>
+        <ul>
+          <li><a href="index.html#schools">School Shops</a></li>
+          <li><a href="index.html#schools">Partner With Us</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:admin@skoolswap.co.za">Email: admin@skoolswap.co.za</a></li>
+          <li><a href="tel:+27750510169">Phone: +27 75 051 0169</a></li>
+          <li><a href="https://wa.me/27750510169">WhatsApp: +27 75 051 0169</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="deletion.html">Data Deletion</a></li>
+          <li><a href="guidelines.html">Community Guidelines</a></li>
+          <li><a href="prohibited.html">Prohibited Items Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p style="margin:0;">© 2026 Zoab Solutions (Pty) Ltd t/a SkoolSwap</p>
+      <div class="legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="deletion.html">Data Deletion</a>
+        <a href="guidelines.html">Community Guidelines</a>
+        <a href="prohibited.html">Prohibited Items Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile Nav Toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  menuBtn.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // ── SHOP LOGIC ──
+  const API = 'https://api-staging.skoolswap.co.za';
+  const urlParams = new URLSearchParams(window.location.search);
+  const schoolId = urlParams.get('school_id');
+  let state = { items: [], view: 'all' };
+
+  // Demo schools shown when no school is selected (ids from the schools table)
+  const DEMO_SCHOOL_IDS = [16, 17, 18, 22];
+  const cleanName = n => (n || 'School Shop').replace(/\s*\(Demo\)\s*$/i, '');
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const show = el => el.classList.remove('hidden');
+  const hide = el => el.classList.add('hidden');
+
+  function cardHtml(item) {
+    const imgUrl = item.cover_photo || 'https://via.placeholder.com/400?text=No+Image';
+    
+    const attrs = [item.color, item.size].filter(a => a && a !== 'N/A').join(' · ');
+    
+    const isSold = item.status === 'sold';
+    const statusHtml = isSold 
+      ? `<div class="status-badge sold">Sold</div>` 
+      : `<div class="status-badge active">Available</div>`;
+
+    return `
+      <a href="item.html?id=${encodeURIComponent(item.id)}" class="card">
+        <div class="card-image-wrap">
+          <img src="${esc(imgUrl.replace(/ /g, '%20'))}" alt="${esc(item.name)}" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-title">${esc(item.name)}</div>
+            ${attrs ? `<div class="card-attrs">${esc(attrs)}</div>` : ''}
+          </div>
+          <div class="card-footer">
+            <div class="card-price">R${Number(item.price).toFixed(2)}</div>
+            ${statusHtml}
+          </div>
+        </div>
+      </a>
+    `;
+  }
+
+  function renderAll() {
+    hide($('catsView'));
+    show($('allView'));
+    if (state.items.length === 0) { show($('empty')); hide($('allView')); return; }
+    $('allView').innerHTML = state.items.map(cardHtml).join('');
+  }
+
+  function renderCats() {
+    hide($('allView'));
+    show($('catsView'));
+    if (state.items.length === 0) { show($('empty')); hide($('catsView')); return; }
+
+    const groups = {};
+    state.items.forEach(item => {
+      const cat = item.main_category || 'Other';
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(item);
+    });
+
+    const sortedCats = Object.keys(groups).sort();
+
+    $('catsView').innerHTML = sortedCats.map(catName => {
+      const items = groups[catName];
+      return `
+        <div class="cat-section">
+          <div class="cat-header">
+            <div class="cat-title">${esc(catName)}</div>
+            <div class="cat-count">${items.length} item${items.length === 1 ? '' : 's'}</div>
+          </div>
+          <div class="grid">
+            ${items.map(cardHtml).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function setTab(view) {
+    state.view = view;
+    $('tabAll').classList.toggle('active', view === 'all');
+    $('tabCats').classList.toggle('active', view === 'cats');
+    view === 'all' ? renderAll() : renderCats();
+  }
+
+  async function loadShop() {
+    if (!schoolId) {
+      return loadSchools();
+    }
+
+    hide($('error')); hide($('empty')); hide($('allView')); hide($('catsView'));
+    show($('shimmer'));
+
+    try {
+      const [schoolRes, itemsRes] = await Promise.all([
+        fetch(`${API}/api/v1/schools/${encodeURIComponent(schoolId)}`),
+        fetch(`${API}/api/v1/schools/${encodeURIComponent(schoolId)}/web_items`)
+      ]);
+
+      if (!schoolRes.ok) throw new Error(`School API error: ${schoolRes.status}`);
+      if (!itemsRes.ok) throw new Error(`Items API error: ${itemsRes.status}`);
+
+      const schoolJson = await schoolRes.json();
+      const itemsJson = await itemsRes.json();
+
+      const school = schoolJson.school || schoolJson;
+      $('schoolName').textContent = cleanName(school.name);
+
+      if (school.logo_url) {
+        $('schoolLogo').src = school.logo_url;
+        $('schoolLogo').style.visibility = 'visible';
+      }
+
+      state.items = itemsJson.items || [];
+      
+      hide($('shimmer'));
+      setTab(state.view);
+
+    } catch (err) {
+      console.error(err);
+      hide($('shimmer'));
+      $('errorMsg').textContent = `Failed to load shop: ${err.message}`;
+      show($('error'));
+    }
+  }
+
+  // School picker: the demo schools from the database, using the same card design
+  function schoolCardHtml(school) {
+    const logo = school.logo_url || 'https://via.placeholder.com/400?text=No+Logo';
+    return `
+      <a href="?school_id=${encodeURIComponent(school.id)}" class="card">
+        <div class="card-image-wrap">
+          <img src="${esc(logo.replace(/ /g, '%20'))}" alt="${esc(cleanName(school.name))}" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">${esc(cleanName(school.name))}</div>
+        </div>
+      </a>
+    `;
+  }
+
+  async function loadSchools() {
+    $('schoolName').textContent = 'School Shops';
+    hide(document.querySelector('.filter-bar'));
+    hide($('error')); hide($('empty')); hide($('catsView'));
+    show($('shimmer'));
+
+    try {
+      const results = await Promise.all(DEMO_SCHOOL_IDS.map(id =>
+        fetch(`${API}/api/v1/schools/${id}`).then(r => r.ok ? r.json() : null).catch(() => null)
+      ));
+      const schools = results.filter(Boolean).map(j => j.school || j);
+
+      hide($('shimmer'));
+      if (schools.length === 0) {
+        $('empty').textContent = 'No schools available right now.';
+        show($('empty'));
+        return;
+      }
+      $('allView').innerHTML = schools.map(schoolCardHtml).join('');
+      show($('allView'));
+    } catch (err) {
+      console.error(err);
+      hide($('shimmer'));
+      $('errorMsg').textContent = `Failed to load schools: ${err.message}`;
+      show($('error'));
+    }
+  }
+
+  $('tabAll').addEventListener('click', () => setTab('all'));
+  $('tabCats').addEventListener('click', () => setTab('cats'));
+
+  loadShop();
+</script>
+</body>
+</html>
