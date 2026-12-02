@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Item Details — SkoolSwap</title>
+<link rel="icon" type="image/png" href="assets/logodesign.png">
+<link rel="apple-touch-icon" href="assets/logodesign.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -91,7 +93,17 @@
     grid-row: 1 / 3; 
     aspect-ratio: 3/4; 
   }
+  .gallery-masonry .img-1, .gallery-masonry .img-2 { max-height: calc(100vh - 220px); }
   
+  /* Only one photo: show it whole, sized to fit the screen */
+  .gallery-masonry .img-single {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    height: auto;
+    max-height: calc(100vh - 220px);
+    object-fit: contain;
+  }
+
   /* 2. Top Right */
   .gallery-masonry .img-2 { 
     grid-column: 2 / 3; 
@@ -411,7 +423,7 @@
     const allImages = [...new Set((item.images && item.images.length ? item.images : [item.cover_photo]).filter(Boolean))].slice(0, 5);
     const single = allImages.length === 1;
     $('galleryGrid').innerHTML = allImages.map((imgUrl, i) =>
-      `<img class="img-${i + 1}" src="${esc(String(imgUrl).replace(/ /g, '%20'))}" alt="${esc(item.name)} photo ${i + 1}"${single ? ' style="grid-column:1 / -1;"' : ''}>`
+      `<img class="${single ? 'img-single' : `img-${i + 1}`}" src="${esc(String(imgUrl).replace(/ /g, '%20'))}" alt="${esc(item.name)} photo ${i + 1}">`
     ).join('');
 
     hide($('shimmer'));
