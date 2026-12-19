@@ -32,8 +32,8 @@
 
         <!-- Content -->
         <div class="prose max-w-none bg-white p-8 rounded-xl shadow-sm">
-            <p class="text-gray-600"><strong>Last updated:</strong> <span id="currentDate"></span></p>
-            <p>If you used Facebook Login or Google Sign-In, you can request deletion of your account and associated data.</p>
+            <p class="text-gray-600"><strong>Last updated:</strong> 20 December 2026</p>
+            <p>You can ask us to delete your SkoolSwap account and its data at any time, whether you signed up with Google or with an email address and password.</p>
 
             <h2 class="text-2xl font-bold mt-8 mb-4 pt-6 border-t">How to Request Deletion</h2>
             <p>To delete your data:</p>
@@ -45,12 +45,13 @@
 
             <h2 class="text-2xl font-bold mt-8 mb-4 pt-6 border-t">What Will Be Deleted</h2>
             <ul class="list-disc pl-5 mb-4">
-                <li>Profile</li><li>Chat messages</li><li>Marketplace listings</li>
-                <li>Escrow/payout history (except required financial records)</li><li>Login tokens</li>
+                <li>Your profile, including your name, email address, phone number, school and profile photo</li>
+                <li>Your marketplace listings and their photos</li>
+                <li>Your sign-in details and login tokens</li>
             </ul>
 
-            <h2 class="text-2xl font-bold mt-8 mb-4 pt-6 border-t">What Cannot Be Deleted Immediately</h2>
-            <p>For legal and financial reasons, some transaction records must be stored for up to 5 years, as required by law.</p>
+            <h2 class="text-2xl font-bold mt-8 mb-4 pt-6 border-t">What We May Keep</h2>
+            <p>Where the law requires it, we may keep some transaction records for up to 5 years.</p>
         </div>
 
         <div class="mt-8 text-center">
@@ -60,10 +61,6 @@
 
     <!-- SEARCH SCRIPT (Same as Privacy Policy) -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const now = new Date();
-            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-        });
         const pages = [
             { title: "Privacy Policy", url: "/privacy", keywords: "privacy data collect information use share security rights children contact" },
             { title: "Terms & Conditions", url: "/terms", keywords: "terms conditions account buying selling escrow payment prohibited items refunds disputes liability" },
