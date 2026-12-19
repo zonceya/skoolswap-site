@@ -56,7 +56,7 @@
         <!-- Privacy Policy Content – full detail, improved spacing -->
         <div class="prose max-w-none bg-white p-8 rounded-xl shadow-sm">
 
-            <p class="text-gray-600"><strong>Last updated:</strong> <span id="currentDate"></span></p>
+            <p class="text-gray-600"><strong>Last updated:</strong> 20 December 2026</p>
 
             <p class="mt-4">Welcome to <strong>SkoolSwap</strong> ("SkoolSwap", "we", "our", or "us"). This Privacy Policy explains how we collect, use, disclose, store, and protect your personal information when you use the SkoolSwap mobile application, website at <strong>https://skoolswap.co.za</strong>, and related services (collectively, the "Platform").</p>
             <p>By creating an account or using our Platform, you agree to the collection and use of your information as described in this Privacy Policy.</p>
@@ -96,8 +96,6 @@
                         <li>Chat messages</li>
                         <li>Delivery or collection instructions</li>
                         <li>Support requests</li>
-                        <li>Escrow approval details</li>
-                        <li>PIN verification confirmations</li>
                     </ul>
                 </div>
 
@@ -124,15 +122,11 @@
                     <ul class="policy-list">
                         <li>Listing information</li>
                         <li>Purchase history</li>
-                        <li>Payment status</li>
-                        <li>Escrow status</li>
-                        <li>Seller payout status</li>
-                        <li>Verification logs</li>
                         <li>Order history</li>
                         <li>Delivery status</li>
                         <li>Dispute information</li>
                     </ul>
-                    <p><strong>SkoolSwap does not store debit or credit card details.</strong> Payments are processed securely by trusted third-party payment providers.</p>
+                    <p><strong>SkoolSwap does not currently process payments in the app</strong>, and we do not collect debit or credit card details. If we introduce payment features, we will update this Privacy Policy before they become available.</p>
                 </div>
             </section>
 
@@ -144,7 +138,6 @@
                     <li>Directly from you when you register or use the Platform.</li>
                     <li>Automatically through your device and browser.</li>
                     <li>Through Google Sign-In or other authentication providers.</li>
-                    <li>From payment providers during transaction processing.</li>
                     <li>From customer support interactions.</li>
                 </ul>
             </section>
@@ -158,9 +151,7 @@
                     <li>Authenticate your identity.</li>
                     <li>Allow buying and selling of school-related items.</li>
                     <li>Display your marketplace listings.</li>
-                    <li>Process transactions.</li>
-                    <li>Operate the escrow payment system.</li>
-                    <li>Verify PIN confirmations before releasing payments.</li>
+                    <li>Manage orders between buyers and sellers.</li>
                     <li>Enable messaging between buyers and sellers.</li>
                     <li>Detect fraud and suspicious activity.</li>
                     <li>Improve our Platform.</li>
@@ -180,7 +171,6 @@
                     <li>Monitor suspicious login attempts.</li>
                     <li>Prevent duplicate or fake accounts.</li>
                     <li>Investigate abuse reports.</li>
-                    <li>Verify escrow transactions.</li>
                     <li>Review reported listings.</li>
                     <li>Enforce our Terms of Service.</li>
                 </ul>
@@ -200,7 +190,6 @@
                 <p>We do <strong>not</strong> sell your personal information.</p>
                 <p>We may share information with:</p>
                 <ul class="policy-list">
-                    <li>Payment providers</li>
                     <li>Cloud hosting providers</li>
                     <li>Google Firebase services</li>
                     <li>Cloudflare services</li>
@@ -222,7 +211,6 @@
                     <li>Firebase Analytics</li>
                     <li>Firebase Crashlytics</li>
                     <li>Cloudflare CDN and image hosting</li>
-                    <li>Payment processing providers</li>
                 </ul>
                 <p>These providers process information in accordance with their own privacy policies.</p>
             </section>
@@ -259,7 +247,6 @@
                     <li>Regular security monitoring</li>
                     <li>Cloud infrastructure security</li>
                 </ul>
-                <p>Escrow verification PINs are securely protected and are not accessible to SkoolSwap staff.</p>
                 <p>Although we strive to protect your information, no method of electronic transmission or storage can be guaranteed to be completely secure.</p>
             </section>
 
@@ -346,11 +333,6 @@
 
     <!-- SEARCH SCRIPT (cross-policy navigation) -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const now = new Date();
-            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-        });
-
         const pages = [
             { title: "Privacy Policy", url: "/privacy", keywords: "privacy data collect information use share security rights children contact" },
             { title: "Terms & Conditions", url: "/terms", keywords: "terms conditions account buying selling escrow payment prohibited items refunds disputes liability" },
