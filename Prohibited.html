@@ -69,7 +69,7 @@
         <!-- Prohibited Items Policy – full content with spacing -->
         <div class="prose max-w-none bg-white p-8 rounded-xl shadow-sm">
 
-            <p class="text-gray-600"><strong>Last updated:</strong> <span id="currentDate"></span></p>
+            <p class="text-gray-600"><strong>Last updated:</strong> 20 December 2026</p>
 
             <p class="mt-4">SkoolSwap is a marketplace designed for school communities. To protect our users and comply with South African law, certain items may not be listed, sold, exchanged, or promoted on the Platform.</p>
 
@@ -305,7 +305,6 @@
                     <li>Suspend the account.</li>
                     <li>Permanently terminate the account.</li>
                     <li>Cancel related transactions.</li>
-                    <li>Delay or withhold escrow payouts while investigating.</li>
                     <li>Report unlawful activity to the relevant authorities where required by law.</li>
                 </ul>
                 <div class="warning-box">
@@ -355,14 +354,10 @@
 
     <!-- SEARCH SCRIPT (cross-policy navigation) -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const now = new Date();
-            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-        });
 
         const pages = [
             { title: "Privacy Policy", url: "/privacy", keywords: "privacy data collect information use share security rights children contact" },
-            { title: "Terms and Conditions", url: "/terms", keywords: "terms conditions account buying selling escrow payment prohibited items refunds disputes liability" },
+            { title: "Terms and Conditions", url: "/terms", keywords: "terms conditions account buying selling prohibited items refunds disputes liability" },
             { title: "Data Deletion Instructions", url: "/deletion", keywords: "deletion data delete account request email instructions" },
             { title: "Community Guidelines", url: "/guidelines", keywords: "guidelines community honest respectful safe meet-ups allowed items fraud" },
             { title: "Prohibited Items Policy", url: "/prohibited", keywords: "prohibited illegal weapons alcohol tobacco drugs adult animals food digital hazardous counterfeit" }
